@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Secure Document...</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Ambient Confetti */
+        .confetti {
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { color: #d63384; font-size: 2.2rem; margin-bottom: 10px; }
+        h2 { color: #555; font-size: 1.2rem; font-weight: normal; margin-bottom: 15px; }
+        
+        /* Gift Box Animation */
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            animation: shake 2s infinite cubic-bezier(.36,.07,.19,.97) both;
+            transition: transform 0.3s;
+        }
+        .gift-box:hover { transform: scale(1.1); }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-5deg); }
+            20%, 80% { transform: translate3d(4px, 0, 0) rotate(5deg); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-5deg); }
+            40%, 60% { transform: translate3d(6px, 0, 0) rotate(5deg); }
+        }
+
+        /* Image Styling (Page 2) */
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #ff4d6d;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            margin: 0 auto 20px auto;
+            display: block;
+        }
+
+        /* Next Button (Page 2 to 3) */
+        .next-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        .next-btn:hover { transform: scale(1.05); background-color: #e01e37; }
+
+        /* Vouchers (Page 3) */
+        .voucher {
+            background: #fff0f3;
+            border: 2px dashed #ff4d6d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #d63384;
+            transition: 0.3s;
+        }
+        .voucher:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .hidden { display: none !important; }
+        .hint { color: #888; font-size: 0.9rem; margin-top: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        
+        <div id="page1">
+            <h1>Special Delivery! 💌</h1>
+            <p>You have a secure package waiting.</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <p class="hint">Tap the box to open it!</p>
+        </div>
+
+        <div id="page2" class="hidden">
+            <img src="img.jpg" alt="My Beautiful partner-in-crime" class="photo-frame">
+            
+            <h1>Happy Birthday! 🎂</h1>
+            <h2>To my incredible partner-in-crime!</h2>
+            
+            <p style="font-size: 1rem; color: #444; line-height: 1.5; text-align: justify; padding: 0 10px;">
+                To the woman who somehow manages to be both the most beautiful and the most chaotic person I know. I can’t wait for all the beautiful memories we’re going to make together in the years ahead 😍. Whether we're conquering the world or just conquering the couch, there’s no one else I’d rather have by my side. Also, I’ve decided that for your birthday gift, I’ll let you be right in every argument 😅... for at least the next 24 hours. Enjoy it while it lasts! Oh, one more thing: you're stuck with me, dear! 😁🤭
+            </p>
+
+            <button class="next-btn" onclick="goToPage3()">See Your Gifts 🎁</button>
+        </div>
+
+        <div id="page3" class="hidden">
+            <h1>Your Birthday Gifts ✨</h1>
+            <p style="color: #666; margin-bottom: 20px;">Tap any ticket to claim your prize!</p>
+            
+            <div class="voucher" onclick="claimVoucher(this, 'A Romantic Birthday Dinner Date 🍽️')">
+                🎟️ Claim: 1 Romantic Dinner 😊
+            </div>
+            <div class="voucher" onclick="claimVoucher(this, 'Official Argument-Winning Voucher 😐')">
+                🎟️ Claim: Official Argument-Winning Voucher 😐
+            </div>
+            <div class="voucher" onclick="claimVoucher(this, 'Unlimited Cuddling 😉')">
+                🎟️ Claim: Unlimited Cuddling 😉
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- PAGE TRANSITIONS ---
+        function openGift() {
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.5;
+            music.play().catch(e => console.log("Audio play prevented"));
+
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            startConfetti();
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+        }
+
+        // --- CLAIM BUTTON & WHATSAPP LOGIC ---
+        function claimVoucher(element, voucherName) {
+            // Change button appearance to show it was clicked
+            element.innerHTML = "Claimed! 💖";
+            element.style.backgroundColor = "#ff4d6d";
+            element.style.color = "white";
+            element.style.pointerEvents = "none"; // Prevents clicking twice
+
+            // Trigger the massive fireworks display!
+            launchMassiveFireworks();
+
+            // WhatsApp logic (Wait 3.5 seconds so she can enjoy the fireworks first)
+            const yourPhoneNumber = "8801515680495"; // Put your number here!
+            const message = `Yay! I am claiming my birthday voucher for: ${voucherName} ❤️`;
+            
+            setTimeout(function() {
+                window.open(`https://wa.me/${yourPhoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+            }, 3500);
+        }
+
+        // --- AMBIENT CONFETTI (Page 2 & 3) ---
+        function createConfetti() {
+            const items = ['🎉', '🎈', '✨', '🎂'];
+            const item = document.createElement('div');
+            item.classList.add('confetti');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = Math.random() * 20 + 20 + 'px';
+            item.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(item);
+            setTimeout(() => { item.remove(); }, 5000);
+        }
+
+        function startConfetti() {
+            for(let i=0; i<15; i++) { setTimeout(createConfetti, i * 150); }
+            setInterval(createConfetti, 600);
+        }
+
+        // --- FIREWORKS EXPLOSION LOGIC (Triggered on click) ---
+        function launchMassiveFireworks() {
+            // Launch multiple bursts from different locations on the screen
+            createBurst(window.innerWidth / 2, window.innerHeight / 2);
+            setTimeout(() => createBurst(window.innerWidth * 0.2, window.innerHeight * 0.3), 300);
+            setTimeout(() => createBurst(window.innerWidth * 0.8, window.innerHeight * 0.4), 600);
+            setTimeout(() => createBurst(window.innerWidth / 2, window.innerHeight * 0.2), 900);
+        }
+
+        function createBurst(x, y) {
+            const colors = ['#ff4d6d', '#ffb3c6', '#ffd166', '#06d6a0', '#118ab2'];
+            for(let i=0; i<60; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.zIndex = '9999';
+                particle.style.pointerEvents = 'none';
+                document.body.appendChild(particle);
+
+                // Math for circular explosion
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 50 + Math.random() * 300; // Spread distance
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                // Animation using Web Animations API
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => particle.remove();
+            }
+        }
+    </script>
+</body>
+</html>
